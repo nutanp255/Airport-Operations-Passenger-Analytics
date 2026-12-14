@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Airport Operations & Passenger Analytics MySQL case study">
+  <title>Airport Operations &amp; Passenger Analytics</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --line: #e3e8f0;
+      --blue: #1769aa;
+      --panel: #f6f8fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #f2f5f9; color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    .page { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+    main {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: clamp(22px, 5vw, 52px); box-shadow: 0 10px 32px rgba(25,45,75,.07);
+    }
+    h1 { font-size: clamp(2rem, 5vw, 2.7rem); line-height: 1.2; margin: 0 0 28px; letter-spacing: -.035em; }
+    h2 { margin: 42px 0 14px; padding-bottom: 9px; border-bottom: 1px solid var(--line); font-size: 1.45rem; }
+    h3 { margin: 28px 0 10px; font-size: 1.12rem; }
+    p { margin: 12px 0; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul, ol { padding-left: 25px; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0 24px; display: block; overflow-x: auto; }
+    th, td { border: 1px solid var(--line); padding: 10px 13px; text-align: left; }
+    th { background: var(--panel); font-weight: 650; }
+    tr:nth-child(even) td { background: #fbfcfe; }
+    code { background: #f0f3f8; padding: 2px 6px; border-radius: 5px; font-size: .92em; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 38px 0; }
+    @media (max-width: 600px) {
+      .page { margin: 12px auto; padding: 0 10px; }
+      main { border-radius: 10px; padding: 22px 17px; }
+      body { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <h1>Airport Operations & Passenger Analytics</h1>
+<h2>Project Overview</h2>
+<p>This project focuses on analyzing airport operations using MySQL. I created a database with flight, passenger, booking, airline, and baggage information.</p>
+<p>The simulated dataset is based on Mumbai Airport (BOM) and contains 9 tables with 204 records. I used SQL queries to explore the data and answer 15 practical business questions related to airport operations.</p>
+<h2>Business Problem</h2>
+<p>Airports manage large amounts of operational data. Analyzing this data can help identify operational patterns and areas that may need attention.</p>
+<p>This project explores flight operations, departure delays, passenger booking patterns, popular destinations, airline performance, confirmed booking revenue, and baggage operations.</p>
+<h2>Project Objectives</h2>
+<ul>
+<li>Design a relational database using MySQL.</li>
+<li>Analyze flight and airport operations.</li>
+<li>Calculate booking statistics and revenue.</li>
+<li>Identify popular passenger destinations.</li>
+<li>Compare airline performance and departure delays.</li>
+<li>Analyze passenger and baggage data.</li>
+<li>Apply SQL concepts to practical business requirements and summarize findings.</li>
+</ul>
+<h2>Project Documentation</h2>
+<p>For detailed project information, business requirements, KPI summary, ER diagram, and findings, refer to the case study PDF.</p>
+<p><a href="https://github.com/nutanp255/Airport-Operations-Passenger-Analytics/blob/main/Airport%20Operations%20%26%20Passenger%20Analytics.pdf">📄 View Project Documentation (PDF)</a></p>
+<h2>Tools & Technologies</h2>
+<table>
+<tr><td>Tool / Technology</td><td>Purpose</td></tr>
+<tr><td>MySQL 8.0</td><td>Database management</td></tr>
+<tr><td>MySQL Workbench</td><td>Writing and executing SQL queries</td></tr>
+<tr><td>SQL</td><td>Data analysis</td></tr>
+<tr><td>Microsoft Word</td><td>Project documentation</td></tr>
+<tr><td>GitHub</td><td>Project storage and presentation</td></tr>
+</table>
+<h2>Database Information</h2>
+<table>
+<tr><td>Details</td><td>Information</td></tr>
+<tr><td>Database Name</td><td>`airport_analytics`</td></tr>
+<tr><td>Database Type</td><td>Relational</td></tr>
+<tr><td>MySQL Version</td><td>8.0</td></tr>
+<tr><td>Airport</td><td>Mumbai Airport (BOM)</td></tr>
+<tr><td>Total Tables</td><td>9</td></tr>
+<tr><td>Total Records</td><td>204</td></tr>
+</table>
+<p>The simulated dataset contains the following tables:</p>
+<table>
+<tr><td>Table Name</td><td>Records</td></tr>
+<tr><td>airports</td><td>8</td></tr>
+<tr><td>airlines</td><td>4</td></tr>
+<tr><td>aircraft</td><td>6</td></tr>
+<tr><td>terminals</td><td>2</td></tr>
+<tr><td>gates</td><td>8</td></tr>
+<tr><td>passengers</td><td>30</td></tr>
+<tr><td>flights</td><td>30</td></tr>
+<tr><td>bookings</td><td>60</td></tr>
+<tr><td>baggage</td><td>56</td></tr>
+<tr><td>**Total**</td><td>**204**</td></tr>
+</table>
+<p>**SQL Dataset**</p>
+<p>The SQL setup file contains the database and table creation statements along with the sample records.</p>
+<p><a href="https://github.com/nutanp255/Airport-Operations-Passenger-Analytics/blob/main/airport_analytics.sql">📂 View SQL Dataset</a></p>
+<h2>Key Performance Indicators (KPIs)</h2>
+<table>
+<tr><td>KPI</td><td>Value</td></tr>
+<tr><td>Total Flights</td><td>30</td></tr>
+<tr><td>Total Airlines</td><td>4</td></tr>
+<tr><td>Total Passengers</td><td>30</td></tr>
+<tr><td>Total Bookings</td><td>60</td></tr>
+<tr><td>Confirmed Bookings</td><td>57</td></tr>
+<tr><td>Cancelled Flights</td><td>3</td></tr>
+<tr><td>Average Departure Delay</td><td>17.59 minutes</td></tr>
+<tr><td>Total Confirmed Booking Revenue</td><td>INR 4,99,400.00</td></tr>
+</table>
+<h3>KPI Dashboard</h3>
+<p>The dashboard below presents visual summaries of airport operations and passenger analytics.</p>
+<p><a href="images/airport-operations-kpi-dashboard.png">🖼️ View KPI Dashboard</a></p>
+<h2>Entity Relationship Diagram (ER Diagram)</h2>
+<p>The ER diagram shows the nine database tables and their primary-key and foreign-key relationships.</p>
+<p><a href="images/airport-analytics-erd.png">🖼️ View Entity Relationship Diagram</a></p>
+<h2>Business Requirements & SQL Analysis</h2>
+<p>The project covers 15 business questions across the following areas:</p>
+<ul>
+<li>Flight details, status, and scheduled departure time analysis.</li>
+<li>Route-based flight identification and popular destination analysis.</li>
+<li>Airline-wise flight counts and airline performance comparison.</li>
+<li>Booking fare, booking status, and travel-class analysis.</li>
+<li>Departure delay calculation and route-wise delay analysis.</li>
+<li>Gate assignment and baggage volume analysis.</li>
+<li>Airline ranking based on average ticket fare.</li>
+</ul>
+<h2>Key Findings</h2>
+<ul>
+<li>Economy class recorded 45 bookings, compared with 15 in Business class.</li>
+<li>Vistara recorded the highest average ticket fare at INR 11,357.14.</li>
+<li>The baggage analysis returned records for 27 flights.</li>
+<li>All 8 gates had at least one flight assignment.</li>
+<li>The dataset contains 30 flights operated by 4 airlines.</li>
+</ul>
+<h2>SQL Concepts Used</h2>
+<ul>
+<li>SELECT, WHERE, ORDER BY and LIMIT</li>
+<li>GROUP BY and HAVING</li>
+<li>INNER JOIN and LEFT JOIN</li>
+<li>Aggregate Functions (COUNT, SUM, AVG, MAX)</li>
+<li>Subqueries</li>
+<li>Common Table Expressions (CTEs)</li>
+<li>Window Functions</li>
+<li>DENSE_RANK()</li>
+<li>TIMESTAMPDIFF()</li>
+<li>NULL Value Handling</li>
+</ul>
+<h2>How to Run the Project</h2>
+<ol>
+<li>Install MySQL 8.0 and MySQL Workbench.</li>
+<li>Download or clone this GitHub repository.</li>
+<li>Open the SQL setup script in MySQL Workbench.</li>
+<li>Execute the script to create the database and tables.</li>
+<li>Run the 15 business queries and review the outputs.</li>
+</ol>
+<h2>Future Scope</h2>
+<ul>
+<li>Create an interactive dashboard using Power BI or Tableau.</li>
+<li>Analyze flight delays and passenger trends over a longer period.</li>
+<li>Integrate real-time airport operational data.</li>
+<li>Use Python for further analysis and visualization.</li>
+</ul>
+<p>---</p>
+<h2>Connect With Me</h2>
+<p>🐙 <a href="https://github.com/nutanp255">GitHub Profile</a></p>
+<p>💼 <a href="https://www.linkedin.com/in/nutan-padekar/">LinkedIn Profile</a></p>
+    </main>
+  </div>
+</body>
+</html>
